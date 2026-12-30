@@ -164,54 +164,6 @@ service cloud.firestore {
   </div>
 
   <!-- ========================================================= -->
-  <!-- CHANGE TEACHER PASSWORD MODAL (TEACHER PORTAL)            -->
-  <!-- ========================================================= -->
-  <div id="teacher-pw-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-navy-950/60 backdrop-blur-sm p-4 no-print">
-    <div class="bg-white rounded-2xl shadow-2xl max-w-md w-full p-6 border border-slate-200 animate-fade-in">
-      <div class="flex items-center justify-between pb-3 mb-4 border-b border-slate-200">
-        <div class="flex items-center gap-2">
-          <span class="w-9 h-9 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center font-bold">🔒</span>
-          <h3 class="text-base sm:text-lg font-extrabold text-navy-900">تغيير كلمة مرور المعلم</h3>
-        </div>
-        <button id="close-teacher-pw-modal-x" type="button" class="p-1.5 rounded-lg hover:bg-slate-100 text-slate-500 font-bold">✕</button>
-      </div>
-
-      <form id="teacher-change-pw-form" class="space-y-4">
-        <div>
-          <label for="t-curr-pw" class="block text-xs font-bold text-slate-700 mb-1.5">كلمة المرور الحالية للمعلم</label>
-          <div class="relative">
-            <input type="password" id="t-curr-pw" required class="w-full pl-11 pr-4 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-gold-500" placeholder="أدخل كلمة المرور الحالية" />
-            <button type="button" data-toggle-pw="t-curr-pw" class="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-navy-900 p-1">👁️</button>
-          </div>
-        </div>
-
-        <div>
-          <label for="t-new-pw" class="block text-xs font-bold text-slate-700 mb-1.5">كلمة المرور الجديدة (4 أحرف/أرقام على الأقل)</label>
-          <div class="relative">
-            <input type="password" id="t-new-pw" required minlength="4" class="w-full pl-11 pr-4 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-gold-500" placeholder="أدخل كلمة المرور الجديدة" />
-            <button type="button" data-toggle-pw="t-new-pw" class="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-navy-900 p-1">👁️</button>
-          </div>
-        </div>
-
-        <div>
-          <label for="t-confirm-pw" class="block text-xs font-bold text-slate-700 mb-1.5">تأكيد كلمة المرور الجديدة</label>
-          <div class="relative">
-            <input type="password" id="t-confirm-pw" required minlength="4" class="w-full pl-11 pr-4 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-gold-500" placeholder="أعد إدخال كلمة المرور الجديدة" />
-            <button type="button" data-toggle-pw="t-confirm-pw" class="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-navy-900 p-1">👁️</button>
-          </div>
-        </div>
-
-        <div id="teacher-pw-feedback" class="hidden text-xs font-bold p-3 rounded-xl"></div>
-
-        <div class="flex justify-end gap-2 pt-2">
-          <button id="close-teacher-pw-modal-btn" type="button" class="px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-sm transition">إلغاء</button>
-          <button type="submit" class="px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-sm shadow transition">💾 حفظ كلمة المرور</button>
-        </div>
-      </form>
-    </div>
-  </div>
-
-  <!-- ========================================================= -->
   <!-- 1. LOGIN VIEW (CLEAN: 3 PORTALS, NO HINTS, NO DB STATUS)  -->
   <!-- ========================================================= -->
   <section id="login-view" class="min-h-screen flex items-center justify-center p-4 bg-gradient-to-br from-navy-950 via-navy-900 to-navy-800 relative overflow-hidden">
@@ -256,22 +208,15 @@ service cloud.firestore {
         </button>
       </form>
 
-      <!-- Teacher Login Form -->
+      <!-- Teacher Login Form (Teacher Code Only) -->
       <form id="teacher-login-form" class="space-y-4 hidden">
         <div>
-          <label for="teacher-username" class="block text-xs font-bold text-slate-700 mb-1.5">اسم المعلم (اختياري)</label>
-          <input type="text" id="teacher-username" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-gold-500" placeholder="مثال: أ/ محمد علي" />
-        </div>
-        <div>
-          <label for="teacher-password" class="block text-xs font-bold text-slate-700 mb-1.5">كلمة مرور المعلم</label>
-          <div class="relative">
-            <input type="password" id="teacher-password" required autocomplete="current-password" class="w-full pl-11 pr-4 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-gold-500" placeholder="أدخل كلمة مرور المعلم" />
-            <button type="button" data-toggle-pw="teacher-password" class="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-navy-900 p-1" aria-label="إظهار أو إخفاء كلمة المرور">👁️</button>
-          </div>
-          <p id="teacher-login-error" class="hidden text-xs font-bold text-red-600 mt-1.5">كلمة مرور المعلم غير صحيحة، يرجى المحاولة مرة أخرى.</p>
+          <label for="teacher-code-input" class="block text-xs font-bold text-slate-700 mb-1.5">كود المعلم</label>
+          <input type="text" id="teacher-code-input" required class="w-full px-4 py-3 rounded-xl border border-slate-300 text-sm font-extrabold tracking-wide focus:outline-none focus:ring-2 focus:ring-gold-500" placeholder="أدخل كود المعلم (مثال: 1001)" />
+          <p id="teacher-login-error" class="hidden text-xs font-bold text-red-600 mt-1.5">لم يتم العثور على معلم بهذا الكود، يرجى التأكد من الكود أو مراجعة الإدارة.</p>
         </div>
         <button type="submit" class="w-full py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-sm shadow-md transition flex items-center justify-center gap-2">
-          <span>دخول لبوابة المعلم</span>
+          <span>👨‍🏫 دخول لبوابة المعلم</span>
           <span>←</span>
         </button>
       </form>
@@ -362,12 +307,6 @@ service cloud.firestore {
           <button id="student-header-print-btn" type="button" class="hidden items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-navy-800 hover:bg-navy-700 border border-gold-400/30 text-gold-400 font-bold text-xs transition">
             <span>🖨️</span>
             <span>طباعة بيان الغياب</span>
-          </button>
-
-          <!-- Teacher Only: Change Password Button -->
-          <button id="teacher-change-pw-btn" type="button" class="hidden items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-navy-800 hover:bg-navy-700 border border-gold-400/30 text-gold-400 font-bold text-xs transition">
-            <span>🔒</span>
-            <span>تغيير كلمة المرور</span>
           </button>
 
           <!-- Admin Only: Firebase Connection Status Pill -->
@@ -472,7 +411,7 @@ service cloud.firestore {
     <!-- ========================================================= -->
     <main id="admin-view" class="hidden flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-6 space-y-6 no-print">
 
-      <!-- Admin 4-Tab Bar -->
+      <!-- Admin 5-Tab Bar -->
       <div class="flex flex-wrap items-center justify-between gap-3">
         <div class="inline-flex flex-wrap bg-white p-1.5 rounded-2xl shadow-sm border border-slate-200 gap-1">
           <button data-admin-tab="attendance" type="button" class="admin-tab-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold transition bg-navy-900 text-white shadow">
@@ -481,11 +420,14 @@ service cloud.firestore {
           <button data-admin-tab="classes" type="button" class="admin-tab-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition text-slate-600 hover:text-navy-900">
             📂 قوائم الفصول (Excel)
           </button>
+          <button data-admin-tab="teachers" type="button" class="admin-tab-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition text-slate-600 hover:text-navy-900">
+            👨‍🏫 أكواد المعلمين
+          </button>
           <button data-admin-tab="branding" type="button" class="admin-tab-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition text-slate-600 hover:text-navy-900">
             🖼️ شعار وهوية المدرسة
           </button>
           <button data-admin-tab="security" type="button" class="admin-tab-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition text-slate-600 hover:text-navy-900">
-            🔒 كلمات المرور والأمان
+            🔒 الأمان وكلمة المرور
           </button>
         </div>
         <div class="text-xs text-slate-500 font-bold bg-white px-3.5 py-2 rounded-xl border border-slate-200">
@@ -717,6 +659,112 @@ service cloud.firestore {
       </div>
 
       <!-- ===================================== -->
+      <!-- TAB: TEACHERS CODES MANAGEMENT        -->
+      <!-- ===================================== -->
+      <div id="admin-panel-teachers" class="hidden space-y-6 animate-fade-in">
+        <!-- Upload Excel Card -->
+        <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5 space-y-5">
+          <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-4">
+            <div>
+              <h2 class="text-base sm:text-lg font-extrabold text-navy-900">👨‍🏫 رفع أكواد المعلمين على قاعدة البيانات</h2>
+              <p class="text-xs text-slate-500 mt-1">ارفع ملف Excel أو CSV بأكواد المعلمين لتفعيل دخول المعلم بالكود فقط والمزامنة الفورية عبر قاعدة البيانات.</p>
+            </div>
+            <div class="flex flex-wrap items-center gap-2">
+              <button id="download-teachers-sample-btn" type="button" class="px-3.5 py-2 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-200 font-bold text-xs transition">
+                📥 تحميل نموذج Excel للمعلمين
+              </button>
+              <button id="seed-demo-teachers-btn" type="button" class="px-3.5 py-2 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-900 border border-amber-200 font-bold text-xs transition">
+                ⚡ إضافة معلمين تجريبيين
+              </button>
+            </div>
+          </div>
+
+          <!-- Excel Dropzone -->
+          <div id="teachers-excel-dropzone" class="border-2 border-dashed border-slate-300 hover:border-gold-500 rounded-2xl p-7 text-center cursor-pointer transition bg-slate-50/70">
+            <input type="file" id="teachers-excel-file-input" accept=".xlsx,.xls,.csv" class="hidden" />
+            <div class="text-3xl mb-2">👨‍🏫</div>
+            <p class="text-sm font-extrabold text-navy-900">اضغط هنا أو اسحب ملف Excel / CSV لأكواد المعلمين</p>
+            <p class="text-xs text-slate-500 mt-1.5 max-w-xl mx-auto leading-relaxed">
+              يدعم أعمدة (كود المعلم، اسم المعلم، المادة/التخصص) أو ملف يحتوي على عمود أكواد المعلمين فقط — ويتم استبعاد التكرار تلقائياً.
+            </p>
+          </div>
+
+          <!-- Preview Uploaded Teachers Box -->
+          <div id="teachers-preview-box" class="hidden space-y-4 pt-3 border-t border-slate-200">
+            <div class="flex flex-wrap items-center justify-between gap-3">
+              <div class="flex flex-wrap items-center gap-2 text-xs font-bold">
+                <span id="teachers-preview-count" class="px-3 py-1.5 rounded-xl bg-emerald-100 text-emerald-800 font-extrabold">تم استخراج 0 معلم</span>
+                <span id="teachers-preview-dup-note" class="hidden px-3 py-1.5 rounded-xl bg-amber-50 text-amber-800 border border-amber-200"></span>
+              </div>
+              <button id="clear-teachers-preview-btn" type="button" class="px-3 py-1.5 rounded-xl bg-red-50 hover:bg-red-100 text-red-600 font-bold text-xs transition">إلغاء المعاينة</button>
+            </div>
+
+            <div class="max-h-60 overflow-y-auto border border-slate-200 rounded-xl">
+              <table class="w-full text-xs text-right">
+                <thead class="bg-slate-100 text-slate-700 font-extrabold sticky top-0">
+                  <tr>
+                    <th class="p-2.5 w-12">م</th>
+                    <th class="p-2.5 w-32">كود المعلم</th>
+                    <th class="p-2.5">اسم المعلم</th>
+                    <th class="p-2.5">المادة / التخصص</th>
+                    <th class="p-2.5 w-16 text-center">حذف</th>
+                  </tr>
+                </thead>
+                <tbody id="teachers-preview-tbody" class="divide-y divide-slate-100"></tbody>
+              </table>
+            </div>
+
+            <div class="flex flex-wrap items-center justify-between gap-3 bg-slate-50 p-4 rounded-2xl border border-slate-200">
+              <div class="flex flex-wrap items-center gap-4 text-xs font-bold text-navy-900">
+                <label class="flex items-center gap-2 cursor-pointer">
+                  <input type="radio" name="teachers-save-mode" value="merge" checked class="accent-navy-900" />
+                  <span>دمج وتحديث مع الأكواد المسجلة حالياً</span>
+                </label>
+                <label class="flex items-center gap-2 cursor-pointer">
+                  <input type="radio" name="teachers-save-mode" value="replace" class="accent-red-600" />
+                  <span class="text-red-700">استبدال جميع أكواد المعلمين الحالية</span>
+                </label>
+              </div>
+              <button id="save-uploaded-teachers-btn" type="button" class="px-6 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-sm shadow transition">
+                💾 رفع وحفظ الأكواد على قاعدة البيانات
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Add Single Teacher Manually Card -->
+        <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5 space-y-3">
+          <h3 class="text-sm sm:text-base font-extrabold text-navy-900">➕ إضافة كود معلم يدوياً</h3>
+          <form id="add-single-teacher-form" class="grid grid-cols-1 sm:grid-cols-12 gap-2.5">
+            <input type="text" id="new-teacher-code" placeholder="كود المعلم (مثال: 1001) *" required class="sm:col-span-3 px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm font-extrabold focus:outline-none focus:ring-2 focus:ring-gold-500" />
+            <input type="text" id="new-teacher-name" placeholder="اسم المعلم (اختياري)..." class="sm:col-span-4 px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-gold-500" />
+            <input type="text" id="new-teacher-subject" placeholder="المادة / التخصص (اختياري)..." class="sm:col-span-3 px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-gold-500" />
+            <button type="submit" class="sm:col-span-2 px-4 py-2.5 rounded-xl bg-navy-900 hover:bg-navy-800 text-white font-extrabold text-sm transition shadow-sm">+ إضافة</button>
+          </form>
+        </div>
+
+        <!-- Saved Teachers List Card -->
+        <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-3">
+            <div class="flex items-center gap-2">
+              <h3 class="text-base font-extrabold text-navy-900">أكواد المعلمين المسجلة بقاعدة البيانات</h3>
+              <span id="total-teachers-badge" class="px-2.5 py-0.5 rounded-lg bg-emerald-700 text-white text-xs font-extrabold">0 معلم</span>
+            </div>
+            <div class="flex flex-wrap items-center gap-2">
+              <input type="text" id="admin-teachers-search" placeholder="بحث بالكود أو الاسم أو المادة..." class="w-48 sm:w-56 px-3 py-1.5 rounded-xl border border-slate-300 text-xs focus:outline-none focus:ring-2 focus:ring-gold-500" />
+              <button id="export-teachers-excel-btn" type="button" class="px-3 py-1.5 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-900 border border-amber-200 font-bold text-xs transition">
+                📥 تصدير Excel
+              </button>
+              <button id="delete-all-teachers-btn" type="button" class="px-3 py-1.5 rounded-xl bg-red-50 hover:bg-red-100 text-red-600 border border-red-200 font-bold text-xs transition">
+                🗑️ مسح جميع الأكواد
+              </button>
+            </div>
+          </div>
+          <div id="existing-teachers-list" class="overflow-x-auto"></div>
+        </div>
+      </div>
+
+      <!-- ===================================== -->
       <!-- TAB 3: SCHOOL LOGO & BRANDING         -->
       <!-- ===================================== -->
       <div id="admin-panel-branding" class="hidden animate-fade-in">
@@ -818,35 +866,23 @@ service cloud.firestore {
             </form>
           </div>
 
-          <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6 space-y-5">
-            <div class="border-b border-slate-100 pb-3">
-              <h2 class="text-lg font-extrabold text-emerald-800">👨‍🏫 تغيير كلمة مرور صفحة المعلم</h2>
-              <p class="text-xs text-slate-500 mt-1">تعيين أو إعادة تعيين كلمة مرور دخول المعلمين مباشرة ومزامنتها فوراً على جميع الأجهزة.</p>
+          <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6 flex flex-col justify-between space-y-5">
+            <div class="space-y-3">
+              <div class="border-b border-slate-100 pb-3">
+                <h2 class="text-lg font-extrabold text-emerald-800">👨‍🏫 دخول المعلمين بكود المعلم</h2>
+                <p class="text-xs text-slate-500 mt-1">تم ربط بوابة المعلم بنظام الدخول عن طريق كود المعلم المسجل على قاعدة البيانات بدلاً من كلمة المرور.</p>
+              </div>
+              <div class="bg-emerald-50 border border-emerald-200 rounded-2xl p-4 space-y-2">
+                <p class="text-xs font-bold text-emerald-900">عدد أكواد المعلمين المسجلة حالياً في قاعدة البيانات:</p>
+                <p id="sec-teachers-count" class="text-2xl font-extrabold text-emerald-700">0 معلم</p>
+              </div>
+              <p class="text-xs text-slate-600 leading-relaxed">
+                يمكنك رفع ملف Excel بأكواد المعلمين، أو إضافة/حذف كود معلم منفرد، ليتم تفعيل دخوله أو إيقافه فوراً على جميع الأجهزة.
+              </p>
             </div>
-
-            <form id="admin-change-teacher-pw-form" class="space-y-4">
-              <div>
-                <label for="admin-t-new-pw" class="block text-xs font-bold text-slate-700 mb-1.5">كلمة مرور المعلم الجديدة (4 أحرف/أرقام على الأقل)</label>
-                <div class="relative">
-                  <input type="password" id="admin-t-new-pw" required minlength="4" class="w-full pl-11 pr-4 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-gold-500" placeholder="أدخل كلمة مرور المعلم الجديدة" />
-                  <button type="button" data-toggle-pw="admin-t-new-pw" class="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-navy-900 p-1">👁️</button>
-                </div>
-              </div>
-
-              <div>
-                <label for="admin-t-confirm-pw" class="block text-xs font-bold text-slate-700 mb-1.5">تأكيد كلمة مرور المعلم الجديدة</label>
-                <div class="relative">
-                  <input type="password" id="admin-t-confirm-pw" required minlength="4" class="w-full pl-11 pr-4 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-gold-500" placeholder="أعد إدخال كلمة مرور المعلم الجديدة" />
-                  <button type="button" data-toggle-pw="admin-t-confirm-pw" class="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-navy-900 p-1">👁️</button>
-                </div>
-              </div>
-
-              <div id="admin-teacher-pw-feedback" class="hidden text-xs font-bold p-3 rounded-xl"></div>
-
-              <button type="submit" class="w-full py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-sm shadow-md transition">
-                💾 حفظ كلمة مرور المعلم
-              </button>
-            </form>
+            <button id="go-to-teachers-tab-btn" type="button" class="w-full py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-sm shadow-md transition">
+              👨‍🏫 الانتقال لإدارة ورفع أكواد المعلمين ←
+            </button>
           </div>
         </div>
       </div>
@@ -968,6 +1004,7 @@ service cloud.firestore {
 
     const LS_KEYS = {
       classes: "gt_school_classes_v6",
+      teachers: "gt_school_teachers_v6",
       attendance: "gt_school_attendance_v6",
       schoolInfo: "gt_school_info_v6",
       security: "gt_school_security_v6",
@@ -994,9 +1031,8 @@ service cloud.firestore {
     const state = {
       db: null,
       firebaseConnected: false,
-      user: null, // { role: 'admin'|'teacher'|'student', name, studentCode }
+      user: null, // { role: 'admin'|'teacher'|'student', name, studentCode, teacherCode, subject }
       adminPassword: "1234",
-      teacherPassword: "1111",
       schoolInfo: {
         schoolName: "مدرسة غرب تيرة الثانوية",
         directorate: "إدارة الحامول التعليمية",
@@ -1011,6 +1047,8 @@ service cloud.firestore {
       },
       // classes: [{ id, grade: '1'|'2', name: '1/1', students: [{ id, code, name }], updatedAt }]
       classes: [],
+      // teachers: [{ id, code, name, subject }]
+      teachers: [],
       // attendanceByDate: { [YYYY-MM-DD]: { date, records: { [classId]: { [studentKey]: { status, note, name, code } } }, updatedAt } }
       attendanceByDate: {},
 
@@ -1026,6 +1064,8 @@ service cloud.firestore {
       bulkAutoCodeGenerated: false,
       singleParsedStudents: [],
       singleAutoCodeGenerated: false,
+      uploadedTeachersPreview: [],
+      teachersSearch: "",
 
       // Manage Class Modal State
       managingClassId: null,
@@ -1204,6 +1244,32 @@ service cloud.firestore {
       return null;
     }
 
+    function normalizeTeacherCode(val) {
+      return normalizeCode(val).toUpperCase();
+    }
+
+    function normalizeTeacherEntry(item, idx = 0) {
+      if (typeof item === "string" || typeof item === "number") {
+        const code = normalizeTeacherCode(item);
+        return code ? { id: `t_${code}_${idx}`, code, name: "", subject: "" } : null;
+      }
+      if (!item || typeof item !== "object") return null;
+      const code = normalizeTeacherCode(item.code || "");
+      if (!code) return null;
+      return {
+        id: item.id || `t_${code}_${idx}`,
+        code,
+        name: String(item.name || "").trim(),
+        subject: String(item.subject || "").trim()
+      };
+    }
+
+    function findTeacherByCode(rawCode) {
+      const code = normalizeTeacherCode(rawCode);
+      if (!code) return null;
+      return state.teachers.find((t) => normalizeTeacherCode(t.code) === code) || null;
+    }
+
     function showToast(message, type = "info") {
       const container = document.getElementById("toast-container");
       const colors = {
@@ -1273,6 +1339,11 @@ service cloud.firestore {
           state.classes = lsClasses.map((c) => normalizeClassDoc(c.id, c));
         }
 
+        const lsTeachers = JSON.parse(localStorage.getItem(LS_KEYS.teachers) || "[]");
+        if (Array.isArray(lsTeachers)) {
+          state.teachers = lsTeachers.map((t, i) => normalizeTeacherEntry(t, i)).filter(Boolean);
+        }
+
         const lsAtt = JSON.parse(localStorage.getItem(LS_KEYS.attendance) || "{}");
         if (lsAtt && typeof lsAtt === "object") state.attendanceByDate = lsAtt;
 
@@ -1286,9 +1357,8 @@ service cloud.firestore {
         }
 
         const lsSec = JSON.parse(localStorage.getItem(LS_KEYS.security) || "null");
-        if (lsSec) {
-          if (lsSec.adminPassword) state.adminPassword = lsSec.adminPassword;
-          if (lsSec.teacherPassword) state.teacherPassword = lsSec.teacherPassword;
+        if (lsSec && lsSec.adminPassword) {
+          state.adminPassword = lsSec.adminPassword;
         }
       } catch (err) {
         console.warn("LocalStorage read warning:", err);
@@ -1297,6 +1367,9 @@ service cloud.firestore {
 
     function saveClassesLocal() {
       try { localStorage.setItem(LS_KEYS.classes, JSON.stringify(state.classes)); } catch {}
+    }
+    function saveTeachersLocal() {
+      try { localStorage.setItem(LS_KEYS.teachers, JSON.stringify(state.teachers)); } catch {}
     }
     function saveAttendanceLocal() {
       try { localStorage.setItem(LS_KEYS.attendance, JSON.stringify(state.attendanceByDate)); } catch {}
@@ -1309,8 +1382,7 @@ service cloud.firestore {
         localStorage.setItem(
           LS_KEYS.security,
           JSON.stringify({
-            adminPassword: state.adminPassword,
-            teacherPassword: state.teacherPassword
+            adminPassword: state.adminPassword
           })
         );
       } catch {}
@@ -1399,11 +1471,30 @@ service cloud.firestore {
             if (docSnap.exists()) {
               const d = docSnap.data();
               if (d.adminPassword) state.adminPassword = d.adminPassword;
-              if (d.teacherPassword) state.teacherPassword = d.teacherPassword;
               saveSecurityLocal();
             }
           },
           () => {}
+        );
+
+        // 5. Settings: Teachers Codes Listener (synced in settings/teachers)
+        onSnapshot(
+          doc(state.db, "settings", "teachers"),
+          (docSnap) => {
+            updateDbStatusUI(true);
+            if (docSnap.exists()) {
+              const d = docSnap.data();
+              const rawList = Array.isArray(d.list) ? d.list : [];
+              state.teachers = rawList.map((t, i) => normalizeTeacherEntry(t, i)).filter(Boolean);
+              state.teachers.sort((a, b) => a.code.localeCompare(b.code, "en", { numeric: true }));
+              saveTeachersLocal();
+              renderAllActiveViews();
+            }
+          },
+          (err) => {
+            console.warn("Firestore teachers listener fallback:", err.message);
+            updateDbStatusUI(false);
+          }
         );
       } catch (err) {
         console.warn("Firebase init failed, using localStorage fallback:", err);
@@ -1494,9 +1585,36 @@ service cloud.firestore {
       }
     }
 
+    async function dbSaveTeachers(teachersList) {
+      const seen = new Set();
+      const cleaned = [];
+      teachersList.forEach((item, idx) => {
+        const norm = normalizeTeacherEntry(item, idx);
+        if (!norm || seen.has(norm.code)) return;
+        seen.add(norm.code);
+        cleaned.push(norm);
+      });
+      cleaned.sort((a, b) => a.code.localeCompare(b.code, "en", { numeric: true }));
+      state.teachers = cleaned;
+      saveTeachersLocal();
+
+      if (state.db) {
+        try {
+          await setDoc(doc(state.db, "settings", "teachers"), {
+            list: cleaned,
+            updatedAt: new Date().toISOString()
+          });
+          updateDbStatusUI(true);
+        } catch (err) {
+          console.warn("Firestore saveTeachers fallback:", err.message);
+          updateDbStatusUI(false);
+        }
+      }
+      renderAllActiveViews();
+    }
+
     async function dbSaveSecurity(partialObj) {
       if (partialObj.adminPassword) state.adminPassword = partialObj.adminPassword;
-      if (partialObj.teacherPassword) state.teacherPassword = partialObj.teacherPassword;
       saveSecurityLocal();
 
       if (state.db) {
@@ -1593,8 +1711,24 @@ service cloud.firestore {
       });
     }
 
-    function enterPortal(role, name = "", studentCode = "") {
-      state.user = { role, name, studentCode };
+    function updateTeacherHeaderBadge() {
+      if (!state.user || state.user.role !== "teacher") return;
+      const roleBadge = document.getElementById("header-role-badge");
+      const liveTeacher = findTeacherByCode(state.user.teacherCode);
+      const tName = liveTeacher?.name || state.user.name || "";
+      const tSubj = liveTeacher?.subject || state.user.subject || "";
+      const tCode = liveTeacher?.code || state.user.teacherCode || "";
+      if (tName) {
+        roleBadge.textContent = `بوابة المعلم • ${tName}${tSubj ? ` (${tSubj})` : ""}${tCode ? ` • كود: ${tCode}` : ""}`;
+      } else if (tCode) {
+        roleBadge.textContent = `بوابة المعلم • كود المعلم: ${tCode}`;
+      } else {
+        roleBadge.textContent = "بوابة المعلم • متابعة الغياب اليومي";
+      }
+    }
+
+    function enterPortal(role, name = "", studentCode = "", teacherCode = "", subject = "") {
+      state.user = { role, name, studentCode, teacherCode, subject };
       try { sessionStorage.setItem(LS_KEYS.session, JSON.stringify(state.user)); } catch {}
 
       document.getElementById("login-view").classList.add("hidden");
@@ -1606,7 +1740,6 @@ service cloud.firestore {
 
       const dbPill = document.getElementById("admin-db-status-pill");
       const rulesBtn = document.getElementById("admin-rules-btn");
-      const teacherPwBtn = document.getElementById("teacher-change-pw-btn");
       const stSearchForm = document.getElementById("student-header-search-form");
       const stPrintBtn = document.getElementById("student-header-print-btn");
       const logoutBtn = document.getElementById("logout-btn");
@@ -1614,7 +1747,7 @@ service cloud.firestore {
 
       // Reset visibility
       [studentView, adminView, teacherView].forEach((v) => v.classList.add("hidden"));
-      [dbPill, rulesBtn, teacherPwBtn, stSearchForm, stPrintBtn].forEach((el) => {
+      [dbPill, rulesBtn, stSearchForm, stPrintBtn].forEach((el) => {
         el.classList.add("hidden");
         el.classList.remove("inline-flex", "flex");
       });
@@ -1628,9 +1761,8 @@ service cloud.firestore {
         switchAdminTab("attendance");
       } else if (role === "teacher") {
         teacherView.classList.remove("hidden");
-        teacherPwBtn.classList.remove("hidden"); teacherPwBtn.classList.add("inline-flex");
         logoutBtn.textContent = "تسجيل الخروج";
-        roleBadge.textContent = name ? `بوابة المعلم • مرحباً ${name}` : "بوابة المعلم • متابعة الغياب اليومي";
+        updateTeacherHeaderBadge();
         renderTeacherView();
       } else if (role === "student") {
         studentView.classList.remove("hidden");
@@ -1647,7 +1779,7 @@ service cloud.firestore {
       state.user = null;
       try { sessionStorage.removeItem(LS_KEYS.session); } catch {}
       document.getElementById("admin-password").value = "";
-      document.getElementById("teacher-password").value = "";
+      document.getElementById("teacher-code-input").value = "";
       document.getElementById("student-code-input").value = "";
       document.getElementById("admin-login-error").classList.add("hidden");
       document.getElementById("teacher-login-error").classList.add("hidden");
@@ -1657,7 +1789,7 @@ service cloud.firestore {
     }
 
     function switchAdminTab(tabName) {
-      ["attendance", "classes", "branding", "security"].forEach((p) => {
+      ["attendance", "classes", "teachers", "branding", "security"].forEach((p) => {
         const el = document.getElementById(`admin-panel-${p}`);
         if (el) el.classList.toggle("hidden", p !== tabName);
       });
@@ -1670,6 +1802,8 @@ service cloud.firestore {
 
       if (tabName === "attendance") renderAdminAttendance();
       if (tabName === "classes") renderExistingClassesList();
+      if (tabName === "teachers") renderExistingTeachersList();
+      if (tabName === "security") renderExistingTeachersList();
       if (tabName === "branding") {
         state.draftBranding = { ...state.schoolInfo };
         syncBrandingFormUI();
@@ -2642,6 +2776,346 @@ service cloud.firestore {
     }
 
     // =========================================================
+    // 9B. ADMIN TAB: TEACHERS CODES (EXCEL UPLOAD + CRUD)
+    // =========================================================
+    const TEACHER_CODE_HEADERS = ["كود المعلم", "كود المدرس", "الكود", "كود", "الرقم الوظيفي", "رقم المعلم", "teacher code", "code", "id"];
+    const TEACHER_NAME_HEADERS = ["اسم المعلم", "اسم المدرس", "الاسم رباعي", "الاسم ثلاثي", "الاسم", "المعلم", "المدرس", "teacher name", "teacher", "name"];
+    const TEACHER_SUBJECT_HEADERS = ["المادة الدراسية", "المادة", "التخصص", "القسم", "مادة", "subject", "department"];
+
+    function detectTeachersHeaderRow(aoa) {
+      const maxScan = Math.min(aoa.length, 15);
+      for (let r = 0; r < maxScan; r++) {
+        const row = aoa[r] || [];
+        let codeCol = -1, nameCol = -1, subjectCol = -1;
+        row.forEach((cell, c) => {
+          const text = normalizeCell(cell);
+          if (!text) return;
+          if (codeCol === -1 && matchHeaderType(text, TEACHER_CODE_HEADERS)) codeCol = c;
+          else if (nameCol === -1 && matchHeaderType(text, TEACHER_NAME_HEADERS)) nameCol = c;
+          else if (subjectCol === -1 && matchHeaderType(text, TEACHER_SUBJECT_HEADERS)) subjectCol = c;
+        });
+        if (codeCol !== -1) {
+          return { headerRowIndex: r, codeCol, nameCol, subjectCol };
+        }
+      }
+      return null;
+    }
+
+    function isLikelyTeacherCode(val) {
+      const c = normalizeTeacherCode(val);
+      if (!c || c.length < 1 || c.length > 30) return false;
+      if (SKIP_ROW_REGEX.test(c)) return false;
+      if (matchHeaderType(val, TEACHER_CODE_HEADERS) || matchHeaderType(val, TEACHER_NAME_HEADERS)) return false;
+      return true;
+    }
+
+    function parseTeachersWorkbook(workbook) {
+      const parsed = [];
+      const seen = new Set();
+      let duplicatesSkipped = 0;
+
+      workbook.SheetNames.forEach((sheetName) => {
+        const sheet = workbook.Sheets[sheetName];
+        const aoa = XLSX.utils.sheet_to_json(sheet, { header: 1, defval: "" });
+        if (!aoa || aoa.length === 0) return;
+
+        const headerInfo = detectTeachersHeaderRow(aoa);
+        let startRow = 0;
+        let codeCol = -1;
+        let nameCol = -1;
+        let subjectCol = -1;
+
+        if (headerInfo) {
+          startRow = headerInfo.headerRowIndex + 1;
+          codeCol = headerInfo.codeCol;
+          nameCol = headerInfo.nameCol;
+          subjectCol = headerInfo.subjectCol;
+        } else {
+          // Smart fallback when no header row exists
+          const sampleRows = aoa.slice(0, Math.min(aoa.length, 25));
+          const colStats = {};
+          sampleRows.forEach((row) => {
+            (row || []).forEach((cell, c) => {
+              const txt = normalizeCell(cell);
+              if (!txt) return;
+              if (!colStats[c]) colStats[c] = { count: 0, codeLike: 0, nameLike: 0 };
+              colStats[c].count++;
+              if (/^[A-Za-z0-9_-]{2,20}$/.test(normalizeTeacherCode(txt))) colStats[c].codeLike++;
+              if (/[؀-ۿ]/.test(txt) && txt.includes(" ")) colStats[c].nameLike++;
+            });
+          });
+          const cols = Object.entries(colStats).sort((a, b) => b[1].count - a[1].count);
+          if (cols.length === 1) {
+            codeCol = Number(cols[0][0]);
+          } else if (cols.length >= 2) {
+            const codeCandidate = cols.slice().sort((a, b) => b[1].codeLike - a[1].codeLike)[0];
+            codeCol = Number(codeCandidate[0]);
+            const nameCandidate = cols.filter(([c]) => Number(c) !== codeCol).sort((a, b) => b[1].nameLike - a[1].nameLike)[0];
+            if (nameCandidate) nameCol = Number(nameCandidate[0]);
+          }
+        }
+
+        if (codeCol === -1) return;
+
+        for (let r = startRow; r < aoa.length; r++) {
+          const row = aoa[r] || [];
+          const rawCode = normalizeCell(row[codeCol]);
+          if (!isLikelyTeacherCode(rawCode)) continue;
+
+          const code = normalizeTeacherCode(rawCode);
+          if (seen.has(code)) {
+            duplicatesSkipped++;
+            continue;
+          }
+          seen.add(code);
+
+          const rawName = nameCol !== -1 ? normalizeCell(row[nameCol]) : "";
+          const rawSubject = subjectCol !== -1 ? normalizeCell(row[subjectCol]) : "";
+
+          parsed.push({
+            id: `t_${code}_${Date.now()}_${parsed.length}`,
+            code,
+            name: matchHeaderType(rawName, TEACHER_NAME_HEADERS) ? "" : rawName,
+            subject: matchHeaderType(rawSubject, TEACHER_SUBJECT_HEADERS) ? "" : rawSubject
+          });
+        }
+      });
+
+      return { teachers: parsed, duplicatesSkipped };
+    }
+
+    function handleTeachersExcelFile(file) {
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        try {
+          const data = new Uint8Array(e.target.result);
+          const workbook = XLSX.read(data, { type: "array" });
+          const { teachers, duplicatesSkipped } = parseTeachersWorkbook(workbook);
+
+          if (teachers.length === 0) {
+            showToast("لم يتم العثور على أكواد معلمين صالحة داخل الملف", "error");
+            return;
+          }
+
+          state.uploadedTeachersPreview = teachers;
+          renderTeachersPreview(duplicatesSkipped);
+          showToast(`تم استخراج ${teachers.length} كود معلم بنجاح — راجع القائمة ثم اضغط حفظ`, "success");
+        } catch (err) {
+          console.error(err);
+          showToast("تعذر قراءة ملف الإكسيل. تأكد من سلامة الملف.", "error");
+        }
+      };
+      reader.readAsArrayBuffer(file);
+    }
+
+    function renderTeachersPreview(duplicatesSkipped = 0) {
+      const box = document.getElementById("teachers-preview-box");
+      const countEl = document.getElementById("teachers-preview-count");
+      const dupEl = document.getElementById("teachers-preview-dup-note");
+      const tbody = document.getElementById("teachers-preview-tbody");
+
+      if (state.uploadedTeachersPreview.length === 0) {
+        box.classList.add("hidden");
+        return;
+      }
+
+      box.classList.remove("hidden");
+      countEl.textContent = `تم استخراج ${state.uploadedTeachersPreview.length} معلم بنجاح`;
+      if (duplicatesSkipped > 0) {
+        dupEl.textContent = `تم استبعاد ${duplicatesSkipped} كود مكرر تلقائياً`;
+        dupEl.classList.remove("hidden");
+      } else {
+        dupEl.classList.add("hidden");
+      }
+
+      tbody.innerHTML = state.uploadedTeachersPreview
+        .map(
+          (t, i) => `
+          <tr class="hover:bg-slate-50">
+            <td class="p-2.5 text-slate-500 font-bold">${i + 1}</td>
+            <td class="p-2.5"><span class="px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 font-extrabold" dir="ltr">${escapeHtml(t.code)}</span></td>
+            <td class="p-2.5 font-bold text-navy-900">${escapeHtml(t.name || "-")}</td>
+            <td class="p-2.5 text-slate-600">${escapeHtml(t.subject || "-")}</td>
+            <td class="p-2.5 text-center">
+              <button type="button" data-remove-preview-teacher="${escapeHtml(t.code)}" class="text-red-500 hover:text-red-700 font-bold px-2">✕</button>
+            </td>
+          </tr>`
+        )
+        .join("");
+    }
+
+    async function saveUploadedTeachers() {
+      if (state.uploadedTeachersPreview.length === 0) {
+        showToast("لا توجد أكواد معلمين للحفظ", "warning");
+        return;
+      }
+
+      const mode = document.querySelector('input[name="teachers-save-mode"]:checked')?.value || "merge";
+      if (mode === "replace" && state.teachers.length > 0) {
+        const ok = await customConfirm(
+          "استبدال جميع أكواد المعلمين",
+          "سيتم حذف جميع أكواد المعلمين المسجلة حالياً واستبدالها بالقائمة الجديدة من الملف. هل أنت متأكد؟"
+        );
+        if (!ok) return;
+      }
+
+      const btn = document.getElementById("save-uploaded-teachers-btn");
+      const originalText = btn.textContent;
+      btn.disabled = true;
+      btn.textContent = "جاري الرفع والحفظ...";
+
+      try {
+        let finalList = [];
+        if (mode === "replace") {
+          finalList = [...state.uploadedTeachersPreview];
+        } else {
+          const map = new Map();
+          state.teachers.forEach((t) => map.set(normalizeTeacherCode(t.code), { ...t }));
+          state.uploadedTeachersPreview.forEach((t) => {
+            const key = normalizeTeacherCode(t.code);
+            const prev = map.get(key);
+            map.set(key, {
+              id: prev?.id || t.id,
+              code: key,
+              name: t.name || prev?.name || "",
+              subject: t.subject || prev?.subject || ""
+            });
+          });
+          finalList = Array.from(map.values());
+        }
+
+        await dbSaveTeachers(finalList);
+        const addedCount = state.uploadedTeachersPreview.length;
+        state.uploadedTeachersPreview = [];
+        document.getElementById("teachers-excel-file-input").value = "";
+        document.getElementById("teachers-preview-box").classList.add("hidden");
+        showToast(`تم رفع وحفظ ${addedCount} كود معلم على قاعدة البيانات بنجاح!`, "success");
+      } finally {
+        btn.disabled = false;
+        btn.textContent = originalText;
+      }
+    }
+
+    function renderExistingTeachersList() {
+      const container = document.getElementById("existing-teachers-list");
+      const badge = document.getElementById("total-teachers-badge");
+      const secCount = document.getElementById("sec-teachers-count");
+
+      if (badge) badge.textContent = `${state.teachers.length} معلم`;
+      if (secCount) secCount.textContent = `${state.teachers.length} معلم`;
+      if (!container) return;
+
+      if (state.teachers.length === 0) {
+        container.innerHTML = `<div class="p-8 text-center text-slate-400 text-sm font-bold">لا توجد أكواد معلمين مسجلة بعد. ارفع ملف Excel بأكواد المعلمين أو أضف كوداً يدوياً أعلاه.</div>`;
+        return;
+      }
+
+      const q = normalizeArabicDigits(state.teachersSearch.trim()).toLowerCase();
+      const filtered = state.teachers.filter(
+        (t) =>
+          t.code.toLowerCase().includes(q) ||
+          (t.name && t.name.toLowerCase().includes(q)) ||
+          (t.subject && t.subject.toLowerCase().includes(q))
+      );
+
+      if (filtered.length === 0) {
+        container.innerHTML = `<div class="p-8 text-center text-slate-400 text-sm font-bold">لا توجد نتائج مطابقة للبحث.</div>`;
+        return;
+      }
+
+      container.innerHTML = `
+        <table class="w-full text-xs sm:text-sm text-right">
+          <thead class="bg-slate-100 text-slate-700 font-extrabold">
+            <tr>
+              <th class="p-3 w-12">م</th>
+              <th class="p-3 w-36">كود المعلم</th>
+              <th class="p-3">اسم المعلم</th>
+              <th class="p-3">المادة / التخصص</th>
+              <th class="p-3 w-24 text-center">إجراء</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-slate-100">
+            ${filtered
+              .map(
+                (t, idx) => `
+                <tr class="hover:bg-slate-50/70 transition">
+                  <td class="p-3 font-bold text-slate-500">${idx + 1}</td>
+                  <td class="p-3">
+                    <span class="px-2.5 py-1 rounded-lg bg-emerald-100 text-emerald-800 font-extrabold text-xs" dir="ltr">${escapeHtml(t.code)}</span>
+                  </td>
+                  <td class="p-3 font-extrabold text-navy-900">${escapeHtml(t.name || "-")}</td>
+                  <td class="p-3 text-slate-600 font-semibold">${escapeHtml(t.subject || "-")}</td>
+                  <td class="p-3 text-center">
+                    <button type="button" data-delete-teacher="${escapeHtml(t.code)}" class="px-3 py-1 rounded-lg bg-red-50 hover:bg-red-100 text-red-600 text-xs font-bold transition">حذف</button>
+                  </td>
+                </tr>`
+              )
+              .join("")}
+          </tbody>
+        </table>`;
+    }
+
+    function downloadTeachersSample() {
+      try {
+        const rows = [
+          { "كود المعلم": "1001", "اسم المعلم": "أ/ محمد عبد الله السيد", "المادة": "اللغة العربية" },
+          { "كود المعلم": "1002", "اسم المعلم": "أ/ أحمد حسن محمود", "المادة": "الرياضيات" },
+          { "كود المعلم": "1003", "اسم المعلم": "أ/ سارة إبراهيم علي", "المادة": "اللغة الإنجليزية" },
+          { "كود المعلم": "1004", "اسم المعلم": "أ/ طارق فتحي منصور", "المادة": "الفيزياء" },
+          { "كود المعلم": "1005", "اسم المعلم": "أ/ هبة سامي عبد الرحمن", "المادة": "الكيمياء" }
+        ];
+        const ws = XLSX.utils.json_to_sheet(rows);
+        const wb = XLSX.utils.book_new();
+        XLSX.utils.book_append_sheet(wb, ws, "أكواد المعلمين");
+        XLSX.writeFile(wb, "نموذج_أكواد_المعلمين.xlsx");
+        showToast("تم تحميل نموذج Excel لأكواد المعلمين", "success");
+      } catch (err) {
+        console.error(err);
+        showToast("تعذر إنشاء ملف النموذج", "error");
+      }
+    }
+
+    function exportTeachersExcel() {
+      try {
+        if (state.teachers.length === 0) {
+          showToast("لا توجد أكواد معلمين للتصدير", "warning");
+          return;
+        }
+        const rows = state.teachers.map((t, i) => ({
+          "م": i + 1,
+          "كود المعلم": t.code,
+          "اسم المعلم": t.name || "",
+          "المادة": t.subject || ""
+        }));
+        const ws = XLSX.utils.json_to_sheet(rows);
+        const wb = XLSX.utils.book_new();
+        XLSX.utils.book_append_sheet(wb, ws, "أكواد المعلمين");
+        XLSX.writeFile(wb, `أكواد_المعلمين_${getTodayISO()}.xlsx`);
+        showToast("تم تصدير أكواد المعلمين بصيغة Excel", "success");
+      } catch (err) {
+        console.error(err);
+        showToast("حدث خطأ أثناء التصدير", "error");
+      }
+    }
+
+    async function seedDemoTeachers() {
+      const demoTeachers = [
+        { id: "t_1001", code: "1001", name: "أ/ محمد عبد الله السيد", subject: "اللغة العربية" },
+        { id: "t_1002", code: "1002", name: "أ/ أحمد حسن محمود", subject: "الرياضيات" },
+        { id: "t_1003", code: "1003", name: "أ/ سارة إبراهيم علي", subject: "اللغة الإنجليزية" },
+        { id: "t_1004", code: "1004", name: "أ/ طارق فتحي منصور", subject: "الفيزياء" },
+        { id: "t_1005", code: "1005", name: "أ/ هبة سامي عبد الرحمن", subject: "الكيمياء" }
+      ];
+      const map = new Map();
+      state.teachers.forEach((t) => map.set(normalizeTeacherCode(t.code), t));
+      demoTeachers.forEach((t) => {
+        if (!map.has(t.code)) map.set(t.code, t);
+      });
+      await dbSaveTeachers(Array.from(map.values()));
+      showToast("تمت إضافة معلمين تجريبيين بنجاح! جرب الدخول بكود 1001 في بوابة المعلم.", "success");
+    }
+
+    // =========================================================
     // 10. ADMIN TAB 3: LOGO COMPRESSION (CANVAS 256x256)
     // =========================================================
     function handleLogoFile(file) {
@@ -3044,9 +3518,11 @@ service cloud.firestore {
       if (!state.user) return;
       if (state.user.role === "admin") {
         renderExistingClassesList();
+        renderExistingTeachersList();
         renderAdminAttendance();
         if (state.managingClassId) renderManageStudentsList();
       } else if (state.user.role === "teacher") {
+        updateTeacherHeaderBadge();
         renderTeacherView();
       } else if (state.user.role === "student") {
         renderStudentPortal();
@@ -3112,15 +3588,15 @@ service cloud.firestore {
         });
       });
 
-      // Teacher Login Submit
+      // Teacher Login Submit (Teacher Code Only)
       document.getElementById("teacher-login-form").addEventListener("submit", (e) => {
         e.preventDefault();
-        const name = document.getElementById("teacher-username").value.trim();
-        const entered = document.getElementById("teacher-password").value;
+        const code = normalizeTeacherCode(document.getElementById("teacher-code-input").value);
         const errEl = document.getElementById("teacher-login-error");
-        if (entered === state.teacherPassword) {
+        const foundTeacher = findTeacherByCode(code);
+        if (foundTeacher) {
           errEl.classList.add("hidden");
-          enterPortal("teacher", name);
+          enterPortal("teacher", foundTeacher.name || "", "", foundTeacher.code, foundTeacher.subject || "");
         } else {
           errEl.classList.remove("hidden");
         }
@@ -3178,45 +3654,6 @@ service cloud.firestore {
         } catch {
           showToast("تعذر النسخ التلقائي، يرجى النسخ يدوياً", "warning");
         }
-      });
-
-      // Teacher Change Password Modal
-      const teacherPwModal = document.getElementById("teacher-pw-modal");
-      document.getElementById("teacher-change-pw-btn").addEventListener("click", () => {
-        document.getElementById("teacher-change-pw-form").reset();
-        document.getElementById("teacher-pw-feedback").classList.add("hidden");
-        teacherPwModal.classList.remove("hidden");
-        teacherPwModal.classList.add("flex");
-      });
-      const closeTeacherPwModal = () => {
-        teacherPwModal.classList.add("hidden");
-        teacherPwModal.classList.remove("flex");
-      };
-      document.getElementById("close-teacher-pw-modal-x").addEventListener("click", closeTeacherPwModal);
-      document.getElementById("close-teacher-pw-modal-btn").addEventListener("click", closeTeacherPwModal);
-
-      document.getElementById("teacher-change-pw-form").addEventListener("submit", async (e) => {
-        e.preventDefault();
-        const curr = document.getElementById("t-curr-pw").value;
-        const next = document.getElementById("t-new-pw").value;
-        const conf = document.getElementById("t-confirm-pw").value;
-        const fb = document.getElementById("teacher-pw-feedback");
-
-        const showFb = (msg, isError) => {
-          fb.textContent = msg;
-          fb.className = isError
-            ? "text-xs font-bold p-3 rounded-xl bg-red-50 text-red-700 border border-red-200"
-            : "text-xs font-bold p-3 rounded-xl bg-emerald-50 text-emerald-800 border border-emerald-200";
-          fb.classList.remove("hidden");
-        };
-
-        if (curr !== state.teacherPassword) { showFb("كلمة المرور الحالية للمعلم غير صحيحة.", true); return; }
-        if (next.length < 4) { showFb("يجب أن تتكون كلمة المرور الجديدة من 4 أحرف أو أرقام على الأقل.", true); return; }
-        if (next !== conf) { showFb("تأكيد كلمة المرور الجديدة غير متطابق.", true); return; }
-
-        await dbSaveSecurity({ teacherPassword: next });
-        closeTeacherPwModal();
-        showToast("تم تغيير كلمة مرور المعلم ومزامنتها بنجاح!", "success");
       });
 
       // Admin Main Tabs
@@ -3520,28 +3957,92 @@ service cloud.firestore {
         showToast("تم تغيير كلمة مرور الإدارة بنجاح", "success");
       });
 
-      // Security Tab: Admin Change Teacher Password
-      document.getElementById("admin-change-teacher-pw-form").addEventListener("submit", async (e) => {
+      // Security Tab: Go to Teachers Tab Shortcut
+      document.getElementById("go-to-teachers-tab-btn").addEventListener("click", () => switchAdminTab("teachers"));
+
+      // Teachers Tab Events (Excel Upload, Manual Add, Search, Export, Delete)
+      const teachersDrop = document.getElementById("teachers-excel-dropzone");
+      const teachersInput = document.getElementById("teachers-excel-file-input");
+      teachersDrop.addEventListener("click", () => teachersInput.click());
+      teachersDrop.addEventListener("dragover", (e) => { e.preventDefault(); teachersDrop.classList.add("border-gold-500", "bg-amber-50/40"); });
+      teachersDrop.addEventListener("dragleave", () => teachersDrop.classList.remove("border-gold-500", "bg-amber-50/40"));
+      teachersDrop.addEventListener("drop", (e) => {
         e.preventDefault();
-        const next = document.getElementById("admin-t-new-pw").value;
-        const conf = document.getElementById("admin-t-confirm-pw").value;
-        const fb = document.getElementById("admin-teacher-pw-feedback");
+        teachersDrop.classList.remove("border-gold-500", "bg-amber-50/40");
+        if (e.dataTransfer.files.length) handleTeachersExcelFile(e.dataTransfer.files[0]);
+      });
+      teachersInput.addEventListener("change", (e) => {
+        if (e.target.files.length) handleTeachersExcelFile(e.target.files[0]);
+      });
 
-        const showFb = (msg, isError) => {
-          fb.textContent = msg;
-          fb.className = isError
-            ? "text-xs font-bold p-3 rounded-xl bg-red-50 text-red-700 border border-red-200"
-            : "text-xs font-bold p-3 rounded-xl bg-emerald-50 text-emerald-800 border border-emerald-200";
-          fb.classList.remove("hidden");
-        };
+      document.getElementById("teachers-preview-tbody").addEventListener("click", (e) => {
+        const remBtn = e.target.closest("[data-remove-preview-teacher]");
+        if (!remBtn) return;
+        const targetCode = remBtn.dataset.removePreviewTeacher;
+        state.uploadedTeachersPreview = state.uploadedTeachersPreview.filter((t) => t.code !== targetCode);
+        renderTeachersPreview();
+      });
 
-        if (next.length < 4) { showFb("يجب أن تتكون كلمة المرور الجديدة من 4 أحرف أو أرقام على الأقل.", true); return; }
-        if (next !== conf) { showFb("تأكيد كلمة المرور الجديدة غير متطابق.", true); return; }
+      document.getElementById("clear-teachers-preview-btn").addEventListener("click", () => {
+        state.uploadedTeachersPreview = [];
+        teachersInput.value = "";
+        document.getElementById("teachers-preview-box").classList.add("hidden");
+      });
 
-        await dbSaveSecurity({ teacherPassword: next });
-        document.getElementById("admin-change-teacher-pw-form").reset();
-        showFb("تم تحديث كلمة مرور صفحة المعلم ومزامنتها بنجاح!", false);
-        showToast("تم تغيير كلمة مرور صفحة المعلم بنجاح", "success");
+      document.getElementById("save-uploaded-teachers-btn").addEventListener("click", saveUploadedTeachers);
+      document.getElementById("download-teachers-sample-btn").addEventListener("click", downloadTeachersSample);
+      document.getElementById("seed-demo-teachers-btn").addEventListener("click", seedDemoTeachers);
+      document.getElementById("export-teachers-excel-btn").addEventListener("click", exportTeachersExcel);
+
+      document.getElementById("add-single-teacher-form").addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const code = normalizeTeacherCode(document.getElementById("new-teacher-code").value);
+        const name = document.getElementById("new-teacher-name").value.trim();
+        const subject = document.getElementById("new-teacher-subject").value.trim();
+        if (!code) return;
+
+        if (state.teachers.some((t) => normalizeTeacherCode(t.code) === code)) {
+          showToast(`كود المعلم (${code}) مسجل بالفعل في قاعدة البيانات`, "warning");
+          return;
+        }
+
+        await dbSaveTeachers([
+          ...state.teachers,
+          { id: `t_${code}_${Date.now()}`, code, name, subject }
+        ]);
+        document.getElementById("add-single-teacher-form").reset();
+        showToast(`تمت إضافة كود المعلم (${code}) وحفظه بقاعدة البيانات`, "success");
+      });
+
+      document.getElementById("admin-teachers-search").addEventListener("input", (e) => {
+        state.teachersSearch = e.target.value;
+        renderExistingTeachersList();
+      });
+
+      document.getElementById("existing-teachers-list").addEventListener("click", async (e) => {
+        const delBtn = e.target.closest("[data-delete-teacher]");
+        if (!delBtn) return;
+        const targetCode = delBtn.dataset.deleteTeacher;
+        const teacher = findTeacherByCode(targetCode);
+        if (!teacher) return;
+        const ok = await customConfirm(
+          "حذف كود معلم",
+          `هل أنت متأكد من حذف كود المعلم "${teacher.code}"${teacher.name ? ` (${teacher.name})` : ""}؟ لن يتمكن من الدخول بعد الحذف.`
+        );
+        if (!ok) return;
+        await dbSaveTeachers(state.teachers.filter((t) => normalizeTeacherCode(t.code) !== normalizeTeacherCode(targetCode)));
+        showToast(`تم حذف كود المعلم (${targetCode})`, "info");
+      });
+
+      document.getElementById("delete-all-teachers-btn").addEventListener("click", async () => {
+        if (state.teachers.length === 0) return;
+        const ok = await customConfirm(
+          "مسح جميع أكواد المعلمين",
+          "هل أنت متأكد من حذف جميع أكواد المعلمين من قاعدة البيانات؟ لا يمكن التراجع عن هذا الإجراء."
+        );
+        if (!ok) return;
+        await dbSaveTeachers([]);
+        showToast("تم مسح جميع أكواد المعلمين بنجاح", "info");
       });
 
       // Teacher Portal Filters & Actions
@@ -3592,7 +4093,13 @@ service cloud.firestore {
     try {
       const savedSession = JSON.parse(sessionStorage.getItem(LS_KEYS.session) || "null");
       if (savedSession && ["admin", "teacher", "student"].includes(savedSession.role)) {
-        enterPortal(savedSession.role, savedSession.name || "", savedSession.studentCode || "");
+        enterPortal(
+          savedSession.role,
+          savedSession.name || "",
+          savedSession.studentCode || "",
+          savedSession.teacherCode || "",
+          savedSession.subject || ""
+        );
       }
     } catch {}
   </script>
